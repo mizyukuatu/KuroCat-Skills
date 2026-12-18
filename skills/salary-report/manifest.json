@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "salary-report",
   "code": "KCS-SALARY",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "apiVersion": 2,
   "minClientVersion": "5.2.5",
   "author": "mizyukuatu",
@@ -43,9 +43,9 @@
     "ja-JP": "給料が秒単位で増えていく。今日稼いだものも一目で"
   },
   "description": {
-    "zh-CN": "纯插件版：按秒计薪，支持日薪/月薪、自定义上下班时间与午休、加班倍率、发薪日与工作日。面板显示金额、状态、倒计时、上班进度、时薪/本月累计/距发薪日/今日日薪、心愿进度与毒鸡汤；支持关窗后宿主托管实时跳动金额、进度条推进与午休/下班/加班自动切态（dock.liveRate），并接入后台提醒（pet.reminder）在关窗后按时弹出定时与心愿达成气泡，向下兼容 v5.2.5。全部本地离线计算。",
+    "zh-CN": "纯插件版：按秒计薪，支持日薪/月薪、自定义上下班时间与午休、加班倍率、发薪日与工作日。面板显示金额、状态、倒计时、上班进度、时薪/本月累计/距发薪日/今日日薪、心愿进度与毒鸡汤；支持关窗后宿主托管实时跳动金额、进度条推进与午休/下班/加班自动切态（dock.liveRate），并接入后台提醒（pet.reminder）在关窗后按时弹出定时与心愿达成气泡，向下兼容 v5.2.5。全部本地离线计算。（2.6.1：铭牌进度条带最小可见长度，上班初期也能看到进度条）",
     "zh-TW": "純外掛版：按秒計薪，支援日薪/月薪、自訂上下班時間與午休、加班倍率、發薪日與工作日。支援關窗後宿主託管即時跳動金額、進度條推進與午休/下班/加班自動切換（dock.liveRate），並接入背景提醒（pet.reminder）在關窗後按時彈出定時與心願達成氣泡，向下相容 v5.2.5。全部本機離線計算。",
-    "en-US": "Per-second salary tracker with daily/monthly pay, custom work hours, unpaid lunch, overtime multiplier, payday, and workdays. Supports host-managed live Dock rate ticking, smooth progress bar updates, and automatic morning/lunch/afternoon/overtime stage transitions even after closing the window (dock.liveRate), plus background work-hour & wishlist achievement bubbles via pet.reminder (gracefully compatible with v5.2.5). 100% local and offline.",
+    "en-US": "Per-second salary tracker with daily/monthly pay, custom work hours, unpaid lunch, overtime multiplier, payday, and workdays. Supports host-managed live Dock rate ticking, smooth progress bar updates, and automatic morning/lunch/afternoon/overtime stage transitions even after closing the window (dock.liveRate), plus background work-hour & wishlist achievement bubbles via pet.reminder (gracefully compatible with v5.2.5). 100% local and offline. (2.6.1: dock progress bar keeps a minimum visible length even at the start of the workday)",
     "ja-JP": "秒単位の給与トラッカー（日給/月給、勤務時間、昼休み除外、残業倍率、給料日、勤務曜日）。ウィンドウを閉じてもホスト側で金額・進捗バーをリアルタイム更新し、昼休み・退勤・残業へ自動遷移（dock.liveRate）。pet.reminder によるバックグラウンド通知にも対応（v5.2.5 下位互換）。完全オフライン動作。"
   },
   "privacyNote": {

@@ -367,6 +367,19 @@
     return 'lime';
   }
 
+  // 铭牌进度条最小可见长度：宿主画的是 2px 细条、贴在圆角胶囊底部，
+  // 上班刚开始时真实进度只有几个百分点，条宽只有几像素、还会被圆角裁掉，
+  // 看起来就像“没有进度条”。这里把真实进度线性映射到 [0.2, 1]，
+  // 任何时候都保留一段可见的进度条，实际百分比在窗口面板里看。
+  var MIN_VISIBLE_PROGRESS = 0.2;
+  function visibleProgress(p) {
+    var clamped = Math.max(0, Math.min(1, Number(p) || 0));
+    return MIN_VISIBLE_PROGRESS + (1 - MIN_VISIBLE_PROGRESS) * clamped;
+  }
+  function visibleProgressRate(ratePerSec) {
+    return (1 - MIN_VISIBLE_PROGRESS) * (Number(ratePerSec) || 0);
+  }
+
   function buildLiveDockChain(cfg, nowDate, snap) {
     var sc = getSchedule(cfg);
     var currency = cfg.currency || '¥';
@@ -424,7 +437,7 @@
         value: currency + '0.00',
         unit: '待上班',
         accent: dockAccentFor(cfg, 'beforeWork'),
-        progress: 0,
+        progress: visibleProgress(0),
         tooltip: '今日工资 · 待上班 · ' + cfg.startTime + ' 开工计薪',
         liveRate: {
           baseValue: 0,
@@ -435,7 +448,7 @@
           decimals: 2,
           minValue: 0,
           maxValue: dailyPay,
-          progressBase: 0,
+          progressBase: visibleProgress(0),
           progressRatePerSec: 0,
         },
         onFinishBubble: {
@@ -464,7 +477,7 @@
           value: currency + (rate * mPaid).toFixed(2),
           unit: '上班中',
           accent: dockAccentFor(cfg, 'working'),
-          progress: mPaid / paidSeconds,
+          progress: visibleProgress(mPaid / paidSeconds),
           tooltip: '今日工资 · 上班中 · 午休 ' + cfg.lunchStart + ' / 下班 ' + cfg.endTime,
           liveRate: {
             baseValue: rate * mPaid,
@@ -475,8 +488,8 @@
             decimals: 2,
             minValue: 0,
             maxValue: dailyPay,
-            progressBase: mPaid / paidSeconds,
-            progressRatePerSec: progRate,
+            progressBase: visibleProgress(mPaid / paidSeconds),
+            progressRatePerSec: visibleProgressRate(progRate),
           },
           onFinishBubble: {
             icon: '🍱',
@@ -494,7 +507,7 @@
           value: currency + lunchEarned.toFixed(2),
           unit: '午休中',
           accent: 'amber',
-          progress: lunchProg,
+          progress: visibleProgress(lunchProg),
           tooltip: '今日工资 · 午休中 · ' + cfg.lunchEnd + ' 继续计薪',
           liveRate: {
             baseValue: lunchEarned,
@@ -505,7 +518,7 @@
             decimals: 2,
             minValue: 0,
             maxValue: dailyPay,
-            progressBase: lunchProg,
+            progressBase: visibleProgress(lunchProg),
             progressRatePerSec: 0,
           },
         });
@@ -523,7 +536,7 @@
         value: currency + (rate * aPaid).toFixed(2),
         unit: '上班中',
         accent: dockAccentFor(cfg, 'working'),
-        progress: aPaid / paidSeconds,
+        progress: visibleProgress(aPaid / paidSeconds),
         tooltip: '今日工资 · 上班中 · 下班 ' + cfg.endTime,
         liveRate: {
           baseValue: rate * aPaid,
@@ -534,8 +547,8 @@
           decimals: 2,
           minValue: 0,
           maxValue: dailyPay,
-          progressBase: aPaid / paidSeconds,
-          progressRatePerSec: progRate,
+          progressBase: visibleProgress(aPaid / paidSeconds),
+          progressRatePerSec: visibleProgressRate(progRate),
         },
         onFinishBubble: cfg.overtime
           ? {
@@ -679,7 +692,7 @@
       };
       if (apiV2) {
         // 0..1，宿主自己画 2px 渐变进度条；不要在 unit 里再放字符条，否则会重复
-        payload.progress = Math.max(0, Math.min(1, snap.progress || 0));
+        payload.progress = visibleProgress(snap.progress || 0);
       } else {
         payload.badge = '';
       }
